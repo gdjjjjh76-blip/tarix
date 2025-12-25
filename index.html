@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O‘zbekiston Tarixi | Bosh Sahifa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #c5a059;
+            --emerald: #064e3b;
+            --deep-blue: #0f172a;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f4f7f6;
+            overflow-x: hidden;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1528644018063-5e9e63ba223e?q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            line-height: 1.1;
+        }
+        header nav a {
+            color: var(--ink);
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-left: 256px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .btn-start {
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background-color: var(--gold);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.4s;
+            text-transform: uppercase;
+            box-shadow: 0 5px 20px rgba(197, 160, 89, 0.4);
+        }
+
+        .btn-start:hover {
+            transform: scale(1.1);
+            background-color: #b38f4d;
+            box-shadow: 0 8px 30px rgba(197, 160, 89, 0.6);
+        }
+
+        /* --- INFO BLOCKS --- */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: -80px;
+            padding: 0 8%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            flex: 1;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover { transform: translateY(-10px); }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--emerald);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--deep-blue);
+        }
+
+        /* --- QUOTE SECTION --- */
+        .quote-section {
+            padding: 100px 8%;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        .quote-section blockquote {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--emerald);
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-section span {
+            display: block;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        footer {
+            background: var(--deep-blue);
+            color: white;
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .features { flex-direction: column; margin-top: 20px; }
+            .hero { height: auto; padding: 100px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="tarix.html">Siymolar</a>
+    <a href="xarita.html">Xarita</a>
+    <a href="test.html">Test</a>
+    
+</nav>
+    </header>
+
+    <section class="hero">
+        <h1 data-aos="fade-down">O‘ZBEKISTON TARIXI</h1>
+        <p data-aos="fade-up">Asrlar sadosi, ajdodlar merosi va buyuk davlatchilik tariximizni biz bilan o'rganing.</p>
+        <a href="tarix.html" class="btn-start" data-aos="zoom-in">Ensiklopediyani ochish</a>
+    </section>
+
+    <section class="features">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fas fa-scroll"></i>
+            <h3>Boy Ma'lumotlar</h3>
+            <p>100 dan ortiq eng mashhur tarixiy shaxslar haqida batafsil ensiklopediya.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fas fa-university"></i>
+            <h3>Oltin Meros</h3>
+            <p>Sohibqironlardan tortib, jadidlarimizgacha bo'lgan davrni qamrab oladi.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <i class="fas fa-search-location"></i>
+            <h3>Tezkor Qidiruv</h3>
+            <p>Kerakli shaxsni ismi, davri yoki kasbi bo'yicha bir zumda toping.</p>
+        </div>
+    </section>
+
+    <section class="quote-section" data-aos="fade-in">
+        <blockquote>
+            "O'z tarixini bilmagan xalqning kelajagi bo'lmaydi."
+        </blockquote>
+        <span>Milliy maqol</span>
+    </section>
+
+    <footer>
+        <div style="margin-bottom: 20px;">
+            <i class="fab fa-facebook fa-2x" style="margin: 0 15px;"></i>
+            <i class="fab fa-telegram fa-2x" style="margin: 0 15px;"></i>
+            <i class="fab fa-instagram fa-2x" style="margin: 0 15px;"></i>
+        </div>
+        <p>&copy; 2024 O'zbekiston Tarixi Portali. Sohibjon tomonidan yaratilgan.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+</body>
+</html>

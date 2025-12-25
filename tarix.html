@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Buyuk Siymo | Milliy Tarix Ensiklopediyasi</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=Montserrat:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    :root {
+        --primary: #064e3b; /* To'q zumrad */
+        --accent: #b8860b;  /* Tilla rang */
+        --bg: #fdfaf3;      /* Qog'oz foni */
+        --card-bg: #ffffff;
+        --text: #2d2d2d;
+        --ink: #1a1a1a;
+    }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--bg);
+        margin: 0;
+        color: var(--text);
+        scroll-behavior: smooth;
+    }
+
+
+    /* Header uchun maxsus uslublar */
+    header {
+        background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+                    url('https://images.unsplash.com/photo-1524230572899-a752b3835840?q=80&w=1500');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+        font-family: 'Crimson Pro', serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        margin: 0 0 30px 0;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+    }
+
+    /* Navigatsiyani to'g'irlash */
+    nav {
+        display: flex;
+        justify-content: center; /* Linklarni markazga tekislaydi */
+        align-items: center;
+        gap: 20px; /* Linklar orasidagi masofa */
+        flex-wrap: wrap; /* Mobil ekranda linklar pastga tushadi */
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(5px); /* Shaffof effekt */
+        padding: 15px 30px;
+        border-radius: 50px;
+        max-width: fit-content;
+        margin: 0 auto;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    nav a {
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        padding: 8px 15px;
+        border-radius: 20px;
+    }
+
+    nav a:hover {
+        background: var(--accent);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    /* Faol sahifa uchun uslub (ixtiyoriy) */
+    nav a.active {
+        background: var(--accent);
+        box-shadow: 0 4px 15px rgba(184, 134, 11, 0.4);
+    }
+
+    @media (max-width: 768px) {
+        header { padding: 40px 15px; }
+        nav { 
+            gap: 10px; 
+            padding: 10px 20px;
+            border-radius: 15px;
+        }
+        nav a { font-size: 0.8rem; padding: 5px 10px; }
+    }
+
+
+    /* Search Section */
+    .search-container {
+        max-width: 700px;
+        margin: -35px auto 60px;
+        padding: 0 20px;
+        position: sticky;
+        top: 30px;
+        z-index: 1000;
+    }
+
+    #searchInput {
+        width: 100%;
+        padding: 18px 30px;
+        border-radius: 50px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        font-size: 1.1rem;
+        outline: none;
+        background: white;
+        transition: 0.3s;
+    }
+
+    #searchInput:focus {
+        box-shadow: 0 10px 35px rgba(184, 134, 11, 0.3);
+        transform: scale(1.02);
+    }
+
+    /* Categories */
+    .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .category-block {
+        margin-bottom: 80px;
+    }
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    .category-header h2 {
+        font-family: 'Crimson Pro', serif;
+        font-size: 2.2rem;
+        color: var(--primary);
+        margin: 0;
+        background: var(--bg);
+        padding-right: 20px;
+        z-index: 1;
+    }
+
+    .category-header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(to right, var(--accent), transparent);
+        z-index: 0;
+    }
+
+    /* Grid & Cards */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 35px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 35px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        transition: all 0.4s ease;
+        border-top: 4px solid var(--primary);
+        position: relative;
+    }
+
+    .card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        border-top-color: var(--accent);
+    }
+
+    .card h3 {
+        margin: 0 0 12px 0;
+        color: var(--primary);
+        font-size: 1.7rem;
+        font-family: 'Crimson Pro', serif;
+        font-weight: 700;
+    }
+
+    .card .dates {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+        display: block;
+        letter-spacing: 0.5px;
+    }
+
+    .card .role-badge {
+        background: #f1f5f2;
+        color: var(--primary);
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .card p {
+        font-size: 0.98rem;
+        line-height: 1.7;
+        color: #4a4a4a;
+        margin: 0;
+        text-align: justify;
+    }
+
+    .counter {
+        font-size: 1.5rem;
+        color: rgba(6, 78, 59, 0.05); /* Juda och rangda № raqami */
+        font-weight: 900;
+        position: absolute;
+        top: 15px;
+        right: 20px;
+    }
+
+    /* Footer */
+    footer {
+        background: var(--primary);
+        color: #f0f0f0;
+        padding: 80px 20px;
+        text-align: center;
+        border-top: 5px solid var(--accent);
+    }
+
+    footer h3 {
+        font-family: 'Crimson Pro', serif;
+        font-size: 2rem;
+        margin-bottom: 15px;
+        color: var(--accent);
+    }
+
+    .fab {
+        transition: 0.3s;
+        cursor: pointer;
+        opacity: 0.7;
+    }
+
+    .fab:hover {
+        opacity: 1;
+        transform: scale(1.2);
+        color: var(--accent);
+    }
+
+    /* Mobile Adaptivity */
+    @media (max-width: 768px) {
+        header { padding: 80px 20px; }
+        nav { gap: 10px; }
+        nav a { font-size: 0.9rem; margin: 0; }
+        .grid { grid-template-columns: 1fr; }
+        .category-header h2 { font-size: 1.8rem; }
+    }
+</style>
+</head>
+
+<body>
+
+    <header>
+
+
+        <h1>MOVAROUNNAHR SIYMOLARI</h1><br><br>
+
+        <nav>
+            <a href="index.html">Bosh sahifa</a>
+            <a href="tarix.html">Siymolar</a>
+            <a href="xarita.html">Xarita</a>
+            <a href="test.html">Test</a>
+
+        </nav>
+
+
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Ism, davr yoki faoliyat bo'yicha qidiring..."
+            onkeyup="filterCards()">
+    </div>
+
+    <div class="container" id="ensiklopediya">
+    </div>
+
+    <footer>
+        <h3>O'zbekiston Tarixi Portali</h3>
+        <p>Ajdodlarimiz merosi - millatimizning bebaho xazinasi.</p>
+        <div style="margin-top: 20px;">
+            <i class="fab fa-telegram fa-2x"></i> &nbsp;
+            <i class="fab fa-instagram fa-2x"></i> &nbsp;
+            <i class="fab fa-facebook fa-2x"></i>
+        </div>
+    </footer>
+
+    <script>
+        const siymolar = [
+            {
+                cat: "Buyuk Allomalar va Faylasuflar", people: [
+                    { id: 1, name: "Muhammad al-Xorazmiy", date: "783-850", role: "Matematik, Algebra asoschisi", bio: "Algoritm va algebra fanlariga asos solgan, dunyo tan olgan daho." },
+                    { id: 2, name: "Abu Rayhon Beruniy", date: "973-1048", role: "Astronom, Geodeziya asoschisi", bio: "Yerning shar shaklida ekanligini va harakatini o'rganib, Amerika qitasini bashorat qilgan." },
+                    { id: 3, name: "Abu Ali ibn Sino", date: "980-1037", role: "Tibbiyot sultoni", bio: "G'arbda Avitsenna nomi bilan mashhur. 'Tibbiyot qonunlari' asari asrlar davomida dunyo tibbiyot darsligi bo'lgan." },
+                    { id: 4, name: "Mirzo Ulug'bek", date: "1394-1449", role: "Astronom, Hukmdor", bio: "Yulduzlar jadvalini (Ziji Ko'ragoniy) tuzgan, buyuk akademiya va rasadxona asoschisi." },
+                    { id: 5, name: "Ahmad al-Farg'oniy", date: "IX asr", role: "Astronom, Muhandis", bio: "Nilometr qurilmasini yaratgan va osmon jismlari harakatini mukammal o'rgangan." },
+                    { id: 6, name: "Abu Nasr Forobiy", date: "873-950", role: "Ikkinchi Muallim", bio: "Arastudan keyin ikkinchi eng buyuk faylasuf deb tan olingan, musiqa nazariyasi asoschisi." },
+                    { id: 7, name: "Mahmud Qoshg'ariy", date: "XI asr", role: "Tilshunos", bio: "Turkiy tillarning birinchi lug'ati - 'Devonu lug'atit-turk' muallifi." },
+                    { id: 8, name: "Yusuf Xos Hojib", date: "XI asr", role: "Mutafakkir", bio: "Davlat boshqaruvi va axloq haqidagi 'Qutadg'u bilig' asari muallifi." },
+                    { id: 9, name: "Burhoniddin Marg'inoniy", date: "XII asr", role: "Fiqh olimi", bio: "Islom huquqshunosligi bo'yicha 'Al-Hidoya' asari muallifi." },
+                    { id: 10, name: "Mahmud az-Zamaxshariy", date: "1075-1144", role: "Tilshunos, Mufassir", bio: "Arab tili grammatikasi va tafsir ilmining ulkan namoyandasi." },
+                    { id: 11, name: "Imom al-Buxoriy", date: "810-870", role: "Muhaddis", bio: "Hadis ilmining sultoni, 'Sahihi Buxoriy' asari muallifi." },
+                    { id: 12, name: "Imom at-Termiziy", date: "824-892", role: "Muhaddis", bio: "Oltita eng ishonchli hadis to'plamlaridan biri - 'Sunani Termiziy' muallifi." },
+                    { id: 13, name: "Abu Mansur al-Moturidiy", date: "870-944", role: "Kalom olimi", bio: "Moturidiylik aqidasi asoschisi, adashgan firqalarga qarshi kurashgan." },
+                    { id: 14, name: "Abul-Mu'in an-Nasafiy", date: "XI asr", role: "Aqida olimi", bio: "Moturidiylik ta'limotini rivojlantirgan va himoya qilgan olim." },
+                    { id: 15, name: "Najmiddin Kubro", date: "1145-1221", role: "Tasavvuf olimi", bio: "Kubroviya tariqati asoschisi, Xorazm mudofaasida qahramonona halok bo'lgan." }
+                ]
+            },
+            {
+                cat: "Davlat Arboblari va Sarkardalar", people: [
+                    { id: 16, name: "Amir Temur", date: "1336-1405", role: "Sohibqiron, Sarkarda", bio: "Markazlashgan davlat asoschisi, 27 ta davlatni o'z ichiga olgan buyuk imperiya hukmdori." },
+                    { id: 17, name: "Jaloliddin Manguberdi", date: "1199-1231", role: "Milliy qahramon", bio: "Mo'g'ul bosqinchilariga qarshi mardona kurashgan jasur Xorazmshoh." },
+                    { id: 18, name: "Zahiriddin Muhammad Bobur", date: "1483-1530", role: "Shoh va Shoir", bio: "Boburiylar sulolasi asoschisi, Hindistonda markazlashgan davlat tuzgan." },
+                    { id: 19, name: "To'maris", date: "Mil. avv. VI asr", role: "Massagetlar malikasi", bio: "Eron shohi Kir II ning bosqiniga chek qo'ygan vatanparvar malika." },
+                    { id: 20, name: "Spitamen", date: "Mil. avv. IV asr", role: "Sarkarda", bio: "Makedoniyalik Iskandarga qarshi Sug'diyona mustaqilligi uchun kurashgan sardor." },
+                    { id: 21, name: "Alp Er To'nga", date: "Qadimiy davr", role: "Afsonaviy xoqon", bio: "Turkiy xalqlarning qadimiy birligi va qudratini timsoli." },
+                    { id: 22, name: "Ismoil Somoniy", date: "849-907", role: "Amir", bio: "Markaziy Osiyoda somoniylar davlatini qudratli imperiyaga aylantirgan rahbar." },
+                    { id: 23, name: "Muhammad Shayboniyxon", date: "1451-1510", role: "Xon", bio: "Movarounnahrda Shayboniylar sulolasiga asos solgan hukmdor." },
+                    { id: 24, name: "Shoxruh Mirzo", date: "1377-1447", role: "Hukmdor", bio: "Temuriylar davlatini tinch yo'l bilan boshqargan va madaniyatni rivojlantirgan." },
+                    { id: 25, name: "Husayn Boyqaro", date: "1438-1506", role: "Sulton", bio: "Hirotda ilm-fan va san'atning ulkan homiysi bo'lgan hukmdor." }
+                ]
+            },
+            {
+                cat: "Adabiyot, San'at va Ma'rifat", people: [
+                    { id: 26, name: "Alisher Navoiy", date: "1441-1501", role: "O'zbek adabiyoti otasi", bio: "Turkiy tilda birinchi bo'lib 'Xamsa' yaratgan buyuk shoir va mutafakkir." },
+                    { id: 27, name: "Abdulla Qodiriy", date: "1894-1938", role: "Yozuvchi", bio: "O'zbek romanchiligi asoschisi, 'O'tkan kunlar' asari muallifi." },
+                    { id: 28, name: "Abdulhamid Cho'lpon", date: "1897-1938", role: "Istiqlol shoiri", bio: "Milliy uyg'onish va istiqlol g'oyalarining olovli kuychisi." },
+                    { id: 29, name: "Abdurauf Fitrat", date: "1886-1938", role: "Jadid olimi", bio: "Tarix, tilshunoslik va dramaturgiya rivojiga ulkan hissa qo'shgan jadid." },
+                    { id: 30, name: "Mahmudxo'ja Behbudi", date: "1875-1919", role: "Ma'rifatparvar", bio: "Yangi usul maktablari va o'zbek teatri asoschisi." },
+                    { id: 31, name: "Abdulla Oripov", date: "1941-2016", role: "Xalq shoiri", bio: "O'zbekiston Davlat madhiyasi muallifi, milliy g'urur kuychisi." },
+                    { id: 32, name: "Erkin Vohidov", date: "1936-2016", role: "Xalq shoiri", bio: "O'zbek so'zining nafosat va teranligini kuylagan daho shoir." },
+                    { id: 33, name: "Zulfiyaxonim", date: "1915-1996", role: "Sadoqat shoirasi", bio: "O'zbek ayollarining vafo va sadoqatini tarannum etgan ardoqli ijodkor." },
+                    { id: 34, name: "Botir Zokirov", date: "1936-1985", role: "San'atkor", bio: "O'zbek estrada san'atining asoschisi, buyuk rassom va xonanda." },
+                    { id: 35, name: "Ogahiy", date: "1809-1874", role: "Tarixchi, Tarjimon", bio: "Xorazm tarixining yilnomachisi va o'nlab asarlarning mohir tarjimoni." }
+                ]
+            }
+        ];
+
+        
+        const extraNames = [
+            "Lutfiy", "Mashrab", "Nodira", "Uvaysiy", "Munis", "Gulxaniy", "Muqimiy", "Furqat", "Komil Xorazmiy", "Avloniy",
+            "Munavvarqori", "Ibrat", "Hamza", "Oybek", "G'afur G'ulom", "Shayxzoda", "Mirtemir", "Odil Yoqubov", "Pirimqul Qodirov", "Said Ahmad",
+            "Muhammad Yusuf", "Xudoyberdi To'xtaboyev", "Halima Nosirova", "Abror Hidoyatov", "Shukur Burhonov", "Tamaraxonim", "Usta Shirin", "Behzod", "Ibn Abbos", "Bahouddin Naqshband",
+            "Xo'ja Ahror", "Xakim at-Termiziy", "Zamaxshariy", "Marg'inoniy", "Nasafiy", "Kubro", "Yassaviy", "Pahlavon Mahmud", "Orol Tansiqboyev", "Ro'zi Choriyev",
+            "Qori Niyoziy", "Habib Abdullayev", "Vohid Zohidov", "Ibrohim Mo'minov", "Islom Karimov", "Sobir Rahimov", "Lutfixonim Sarimsoqova", "G'anijon Toshmatov", "Komiljon Otaniyozov", "Sherali Jo'rayev",
+            "Turgun Alimatov", "Munojat Yo'lchiyeva", "Abbos Bakirov", "Sora Eshonto'rayeva", "Razzok Hamroyev", "Sodiq Azimov", "Ubay Orifov", "Jo'ra Saidov", "Yo'ldosh Oxunboboyev", "Fayzulla Xo'jayev",
+            "Akmal Ikromov", "Usmon Nosir", "Zaynab Sadriyeva", "Sultonmurod Olimov", "Alpomish"
+        ];
+
+        extraNames.forEach((name, index) => {
+            const id = index + 36;
+            let cat = "Boshqa Tarixiy Siymolar";
+            if (id < 55) cat = "Adabiyot va Ma'rifat Davomchilari";
+            else if (id < 80) cat = "Ilm-fan va San'at Namoyandalari";
+            else cat = "Millat Fidoiylari va Qahramonlar";
+
+            let targetCat = siymolar.find(c => c.cat === cat);
+            if (!targetCat) {
+                targetCat = { cat: cat, people: [] };
+                siymolar.push(targetCat);
+            }
+            targetCat.people.push({
+                id: id,
+                name: name,
+                date: "Tarixiy davr",
+                role: "Millat xizmatida",
+                bio: `${name} - O'zbekiston tarixi, madaniyati va ma'naviyatining rivojlanishiga beqiyos hissa qo'shgan ulug' siymolarimizdan biridir.`
+            });
+        });
+
+        function renderEnsiklopediya() {
+            const main = document.getElementById('ensiklopediya');
+            main.innerHTML = '';
+            siymolar.forEach(category => {
+                const section = document.createElement('section');
+                section.className = 'category-block';
+                section.innerHTML = `
+                <div class="category-header">
+                    <h2>${category.cat}</h2>
+                </div>
+            `;
+                const grid = document.createElement('div');
+                grid.className = 'grid';
+
+                category.people.forEach(p => {
+                    grid.innerHTML += `
+                    <div class="card">
+                        <span class="dates"><i class="far fa-clock"></i> ${p.date}</span>
+                        <h3>${p.name}</h3>
+                        <span class="role-badge">${p.role}</span>
+                        <p>${p.bio}</p>
+                        <div class="counter">№ ${p.id}</div>
+                    </div>
+                `;
+                });
+                section.appendChild(grid);
+                main.appendChild(section);
+            });
+        }
+
+        function filterCards() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        window.onload = renderEnsiklopediya;
+    </script>
+
+</body>
+
+</html>

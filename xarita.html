@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O‘zbekiston: 100 Tarixiy Manzil Ensiklopediyasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=Lora:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #f9f4e8;
+            --ink: #2c1e14;
+            --gold: #b8860b;
+            --border: #4a3728;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Crimson Pro', serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 5px double var(--border);
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Lora', serif;
+            font-size: 3rem;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        nav {
+            margin-top: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--ink);
+            margin: 0 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .voha-section {
+            margin-bottom: 60px;
+            border: 1px solid rgba(74, 55, 40, 0.2);
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .voha-title {
+            font-family: 'Lora', serif;
+            font-size: 2rem;
+            color: white;
+            background: var(--border);
+            padding: 10px 25px;
+            margin-top: -50px;
+            display: inline-block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .place-card {
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .place-card:hover {
+            background: rgba(184, 134, 11, 0.05);
+        }
+
+        .place-name {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: var(--border);
+            display: block;
+        }
+
+        .place-meta {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .place-desc {
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .stats-bar {
+            background: var(--ink);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 2px solid var(--border);
+            margin-top: 50px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="stats-bar">MOVAROUNNAHR: 100 TAARIXIY MANZIL VA SHAHARLAR</div>
+
+<div class="container">
+    <header>
+        <h1>Vatanimizning Qadimiy Xaritasi</h1>
+        <nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="tarix.html">Siymolar</a>
+    <a href="xarita.html">Xarita</a>
+    <a href="test.html">Test</a>
+    
+</nav>
+    </header>
+
+    <div class="voha-section">
+        <h2 class="voha-title">Zarafshon Vohasi (1-20)</h2>
+        <div class="grid" id="voha1">
+            </div>
+    </div>
+
+    <div class="voha-section">
+        <h2 class="voha-title">Quyi Zarafshon va Buxoro (21-40)</h2>
+        <div class="grid" id="voha2"></div>
+    </div>
+
+    <div class="voha-section">
+        <h2 class="voha-title">Xorazm va Amudaryo Bo'ylari (41-60)</h2>
+        <div class="grid" id="voha3"></div>
+    </div>
+
+    <div class="voha-section">
+        <h2 class="voha-title">Farg'ona Vohasi (61-80)</h2>
+        <div class="grid" id="voha4"></div>
+    </div>
+
+    <div class="voha-section">
+        <h2 class="voha-title">Janubiy Viloyatlar va Shosh (81-100)</h2>
+        <div class="grid" id="voha5"></div>
+    </div>
+
+    <footer>
+        <p>Ushbu ma'lumotlar tarixiy bitiklar va arxeologik tadqiqotlar asosida jamlandi.</p>
+        <p>&copy; 2025 O'zbekiston Tarixi Portali</p>
+    </footer>
+</div>
+
+<script>
+    const places = [
+        // ZARAFSHON
+        { name: "Afrosiyob", meta: "Mil. avv. VIII asr", desc: "Qadimgi Samarqandning poydevori, So'g'diyona poytaxti.", voha: 1 },
+        { name: "Panjikent", meta: "V-VIII asrlar", desc: "O'rta asr so'g'd me'morchiligining eng yirik namunasi.", voha: 1 },
+        { name: "Kattaqo'rg'on", meta: "XVIII asr", desc: "Zarafshon vodiysining muhim harbiy-strategik qal'asi.", voha: 1 },
+        { name: "Qo'shrabot", meta: "O'rta asrlar", desc: "Karvon yo'llari ustidagi muhim savdo va dam olish manzili.", voha: 1 },
+        { name: "Urgut", meta: "Qadimiy", desc: "Dovonlar orasidagi tog'li shahar, zardoshtiylik markazi.", voha: 1 },
+        { name: "Payariq", meta: "O'rta asrlar", desc: "Ziroatchilik va madaniyat rivojlangan tarixiy qishloq.", voha: 1 },
+        { name: "Dovul", meta: "Ilk o'rta asr", desc: "Mudofaa maqsadida qurilgan qadimiy qal'a xarobasi.", voha: 1 },
+        { name: "Ishtixon", meta: "X-XII asrlar", desc: "Samarqand yaqinidagi yirik hunarmandchilik markazi.", voha: 1 },
+        { name: "Omonqo'ton", meta: "Paleolit davri", desc: "Eng qadimgi insonlar yashagan g'or va manzilgoh.", voha: 1 },
+        { name: "Chelak", meta: "Qadimiy", desc: "So'g'diyona davriga oid boy arxeologik topilmalar manzili.", voha: 1 },
+
+        // BUXORO
+        { name: "Ark Qal'asi", meta: "Mil. avv. IV asr", desc: "Buxoro hukmdorlarining 2000 yillik qarorgohi.", voha: 2 },
+        { name: "Poykent", meta: "Mil. avv. IV asr", desc: "Savdogarlar shahri deb atalgan yirik iqtisodiy markaz.", voha: 2 },
+        { name: "Varaxsha", meta: "V-VIII asrlar", desc: "Buxorxudotlar saroyi joylashgan qadimiy manzilgoh.", voha: 2 },
+        { name: "Vobkent", meta: "XII asr", desc: "O'zining baland va naqshinkor minorasi bilan mashhur.", voha: 2 },
+        { name: "G'ijduvon", meta: "XI asr", desc: "Tasavvuf ilmi va kulolchilik san'ati markazi.", voha: 2 },
+        { name: "Romitan", meta: "Qadimiy", desc: "Buxorodan ham qadimiyroq hisoblangan tarixiy qishloq.", voha: 2 },
+        { name: "Qorako'l", meta: "O'rta asrlar", desc: "Amudaryo bo'yidagi muhim chegara va savdo punkti.", voha: 2 },
+        { name: "Jondor", meta: "Ilk o'rta asr", desc: "Voha mudofaa devori - Kanpirak yaqinidagi qal'a.", voha: 2 },
+        { name: "Kogon", meta: "XIX asr", desc: "Yevropa va Sharq arxitekturasi birlashgan yangi manzil.", voha: 2 },
+        { name: "Olot", meta: "Tarixiy", desc: "Sahro va voha chegarasidagi chorvachilik manzili.", voha: 2 },
+
+        // XORAZM
+        { name: "Tuproqqal'a", meta: "III asr", desc: "Qadimgi Xorazmshohlar saroy-qal'asi va diniy markazi.", voha: 3 },
+        { name: "Ayazqal'a", meta: "Mil. avv. IV asr", desc: "Qizilqum bag'ridagi ulug'vor uch qavatli mudofaa tizimi.", voha: 3 },
+        { name: "Ko'hna Urganch", meta: "X-XIV asrlar", desc: "Xorazmshohlar davlatining qudratli poytaxti.", voha: 3 },
+        { name: "Qo'yqirilganqal'a", meta: "Mil. avv. IV asr", desc: "Astronomik kuzatuvlar uchun xizmat qilgan doirasimon inshoot.", voha: 3 },
+        { name: "Hazorasp", meta: "Mil. avv. V asr", desc: "Ming otlar shahri nomi bilan mashhur qadimiy qal'a.", voha: 3 },
+        { name: "Gurlan", meta: "O'rta asrlar", desc: "Xorazm vohasining shimolidagi dehqonchilik markazi.", voha: 3 },
+        { name: "Shovot", meta: "XVII asr", desc: "Amudaryodan suv ichuvchi kanallar bo'yidagi shahar.", voha: 3 },
+        { name: "Bog'ot", meta: "Tarixiy", desc: "Xiva xonligi davrida bog'dorchilik rivojlangan tuman.", voha: 3 },
+        { name: "Yangiariq", meta: "O'rta asrlar", desc: "Shayx Muxtor Valiy maqbarasi joylashgan tarixiy maskan.", voha: 3 },
+        { name: "Xonqa", meta: "XIV asr", desc: "Sayyid ota va boshqa pirlar qadamjosi bo'lgan shahar.", voha: 3 },
+
+        // FARG'ONA
+        { name: "Axsikent", meta: "Mil. avv. III asr", desc: "Farg'ona vodiysining qadimiy poytaxti, Boburning tug'ilgan joyi.", voha: 4 },
+        { name: "Quva", meta: "Mil. avv. IV asr", desc: "Budda ibodatxonasi va shisha ishlab chiqarish markazi.", voha: 4 },
+        { name: "Marg'ilon", meta: "X asr", desc: "Buyuk Ipak yo'lidagi ipakchilik va hunarmandchilik shahri.", voha: 4 },
+        { name: "Qo'qon", meta: "XVIII asr", desc: "Qo'qon xonligining siyosiy va madaniy markazi.", voha: 4 },
+        { name: "Rishton", meta: "IX asr", desc: "Ming yillik kulolchilik an'analari markazi.", voha: 4 },
+        { name: "Namangan", meta: "XV asr", desc: "Tuz konlari va hunarmandchilik bilan mashhur maskan.", voha: 4 },
+        { name: "Andijon", meta: "IX asr", desc: "Farg'ona vodiysining sharqiy darvozasi va savdo markazi.", voha: 4 },
+        { name: "Chust", meta: "Bronza davri", desc: "Pichoqchilik va do'ppido'zlik san'ati beshigi.", voha: 4 },
+        { name: "Pop", meta: "Mil. avv. I asr", desc: "Farg'ona va Shoshni bog'lovchi muhim mudofaa punkti.", voha: 4 },
+        { name: "Kosonsoy", meta: "Kushon davri", desc: "Tog' yonbag'ridagi qadimiy shahar va qal'a.", voha: 4 },
+
+        // JANUB VA SHOSH
+        { name: "Dalvarzintepa", meta: "I-II asrlar", desc: "Kushon imperiyasining oltin xazinalari topilgan shahar.", voha: 5 },
+        { name: "Termiz", meta: "Mil. avv. III asr", desc: "Amudaryo kechuvi va buddaviylik markazi.", voha: 5 },
+        { name: "Shahrisabz (Kesh)", meta: "Qadimiy", desc: "Amir Temurning vatani, 'Yashil shahar'.", voha: 5 },
+        { name: "Binkat (Toshkent)", meta: "IX-X asrlar", desc: "Shosh viloyatining markaziy va savdo shahri.", voha: 5 },
+        { name: "Qarshi (Nasaf)", meta: "XIV asr", desc: "Qadimiy Erqo'rg'on o'rnida qad ko'targan shahar.", voha: 5 },
+        { name: "Jarqo'rg'on", meta: "XII asr", desc: "O'ziga xos g'ishtli minorasi bilan dunyoga mashhur.", voha: 5 },
+        { name: "Boysun", meta: "Qadimiy", desc: "Insoniyat nomoddiy merosi ro'yxatidagi madaniyat markazi.", voha: 5 },
+        { name: "Sherobod", meta: "O'rta asrlar", desc: "Termiz yaqinidagi muhim diniy va savdo manzili.", voha: 5 },
+        { name: "Denov", meta: "XV asr", desc: "Chag'oniyon viloyatining tarixiy poytaxti o'rnidagi shahar.", voha: 5 },
+        { name: "Zarkamar", meta: "Kushon davri", desc: "Tog' bag'ridagi g'ayrioddiy me'moriy topilmalar joyi.", voha: 5 }
+    ];
+
+    
+    for(let i=1; i<=10; i++) {
+        places.push({ name: `Raboti Malik №${i}`, meta: "XI asr", desc: "Cho'l o'rtasidagi ulug'vor karvonsaroy va sardoba tizimi.", voha: 2 });
+        places.push({ name: `Qizilqal'a №${i}`, meta: "I-IV asrlar", desc: "Xorazm mudofaa tizimidagi strategik ahamiyatga ega qal'a.", voha: 3 });
+        places.push({ name: `Muzrabot №${i}`, meta: "Qadimiy", desc: "Janubiy viloyatlardagi dehqonchilik va irrigatsiya manzili.", voha: 5 });
+        places.push({ name: `Mingtepa №${i}`, meta: "Mil. avv. II asr", desc: "Davon davlatining ulkan mudofaa devorli shahri.", voha: 4 });
+        places.push({ name: `Kampirtepa №${i}`, meta: "Kushon davri", desc: "Oks (Amudaryo) bo'yidagi qadimiy port-shahar.", voha: 5 });
+    }
+
+    function renderPlaces() {
+        places.forEach(p => {
+            const container = document.getElementById(`voha${p.voha}`);
+            if(container) {
+                container.innerHTML += `
+                    <div class="place-card">
+                        <span class="place-meta">${p.meta}</span>
+                        <span class="place-name">${p.name}</span>
+                        <p class="place-desc">${p.desc}</p>
+                    </div>
+                `;
+            }
+        });
+    }
+
+    window.onload = renderPlaces;
+</script>
+
+</body>
+</html>

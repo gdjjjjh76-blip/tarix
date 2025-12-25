@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Talik Test | Milliy Tarix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root { --primary: #064e3b; --accent: #b8860b; --bg: #fdfaf3; --correct: #27ae60; --wrong: #c0392b; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg); margin: 0; min-height: 100vh; }
+        
+        nav { background: var(--primary); padding: 15px; display: flex; justify-content: center; gap: 15px; }
+        nav a { color: white; text-decoration: none; font-weight: 600; padding: 8px 18px; border-radius: 20px; transition: 0.3s; }
+        nav a:hover { background: var(--accent); }
+
+        .quiz-wrapper { display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+        .quiz-card { background: white; width: 100%; max-width: 750px; padding: 50px; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); position: relative; overflow: hidden; }
+        
+        .progress-container { width: 100%; height: 6px; background: #eee; position: absolute; top: 0; left: 0; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: 0.4s; }
+
+        .q-header { display: flex; justify-content: space-between; margin-bottom: 20px; color: #777; font-size: 0.9rem; font-weight: 600; }
+        .question-text { font-family: 'Crimson Pro', serif; font-size: 1.7rem; color: var(--primary); margin-bottom: 30px; min-height: 80px; }
+
+        .options-list { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .option-item { padding: 20px; border: 2px solid #f0f0f0; border-radius: 15px; cursor: pointer; transition: 0.2s; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+        .option-item:hover { border-color: var(--accent); background: #fffdf5; }
+        
+        .selected-correct { background: var(--correct) !important; border-color: var(--correct) !important; color: white !important; }
+        .selected-wrong { background: var(--wrong) !important; border-color: var(--wrong) !important; color: white !important; }
+
+        #result-box { display: none; text-align: center; }
+        .score-circle { width: 140px; height: 140px; border: 10px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin: 30px auto; color: var(--primary); font-weight: 900; }
+        
+        @media (max-width: 600px) { .options-list { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Bosh sahifa</a>
+    <a href="tarix.html">Siymolar</a>
+    <a href="xarita.html">Xarita</a>
+    <a href="test.html" style="background: var(--accent)">Test</a>
+</nav>
+
+<div class="quiz-wrapper">
+    <div class="quiz-card">
+        <div class="progress-container"><div class="progress-fill" id="p-bar"></div></div>
+        
+        <div id="quiz-content" class="animate__animated animate__fadeIn">
+            <div class="q-header">
+                <span id="q-count">Savol: 1/10</span>
+                <span id="score-count">Ball: 0</span>
+            </div>
+            <div class="question-text" id="q-text">Savol yuklanmoqda...</div>
+            <div class="options-list" id="opt-list"></div>
+        </div>
+
+        <div id="result-box" class="animate__animated animate__zoomIn">
+            <h2 style="font-family: 'Crimson Pro'; font-size: 2.2rem;">Sizning Natijangiz</h2>
+            <div class="score-circle" id="final-score">0</div>
+            <p id="feedback-msg" style="font-size: 1.2rem; margin-bottom: 25px;"></p>
+            <button onclick="location.reload()" style="background: var(--primary); color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; font-weight: 700;">Qayta boshlash</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 100 ta savol bazasi (namuna tariqasida bir nechtasi keltirilgan, 100 tagacha davom ettirish mumkin)
+    const questionBank = [
+        { q: "Algebra fanining asoschisi kim?", a: ["Beruniy", "Xorazmiy", "Ibn Sino", "Ulug'bek"], c: 1 },
+        { q: "Amir Temur qaysi yilda tug'ilgan?", a: ["1336", "1342", "1405", "1290"], c: 0 },
+        { q: "O'zbek adabiy tilining asoschisi?", a: ["Bobur", "Lutfiy", "Navoiy", "Qodiriy"], c: 2 },
+        { q: "Yulduzlar jadvalini tuzgan olim-hukmdor?", a: ["Temur", "Ulug'bek", "Shohruh", "Bobur"], c: 1 },
+        { q: "Tibbiyot qonunlari asari muallifi?", a: ["Ibn Sino", "Forobiy", "Farg'oniy", "Termiziy"], c: 0 },
+        { q: "Sohibqiron qayerda dafn etilgan?", a: ["Buxoro", "Samarqand", "Shahrisabz", "Toshkent"], c: 1 },
+        { q: "Al-Xorazmiyning 'Al-Jabr' asari nima haqida?", a: ["Tibbiyot", "Astronomiya", "Matematika", "Geografiya"], c: 2 },
+        { q: "Birinchi bo'lib globus yaratgan alloma?", a: ["Beruniy", "Xorazmiy", "Ulug'bek", "Farg'oniy"], c: 0 },
+        { q: "Boburning Hindistondagi davlati qaysi nom bilan atalgan?", a: ["Xonlik", "Sultonlik", "Buyuk Boburiylar", "Xalifalik"], c: 2 },
+        { q: "Zamaxshariy qaysi ilmlar sultoni bo'lgan?", a: ["Tibbiyot", "Arab tili va Tafsir", "Fizika", "Kimyo"], c: 1 },
+        { q: "Nil daryosidagi suv sathini o'lchovchi qurilma yaratuvchisi?", a: ["Farg'oniy", "Beruniy", "Ibn Sino", "Xorazmiy"], c: 0 },
+        { q: "'Qutadg'u bilig' asari muallifi?", a: ["Yusuf Xos Hojib", "Mahmud Qoshg'ariy", "Ahmad Yassaviy", "Lutfiy"], c: 0 },
+        { q: "Imom Buxoriyning hadislar to'plami qanday ataladi?", a: ["Hidoya", "Sahihi Buxoriy", "Sunani Termiziy", "Zij"], c: 1 },
+        { q: "Kubroviylik tariqati asoschisi?", a: ["Najmiddin Kubro", "Bahouddin Naqshband", "Yassaviy", "Xo'ja Ahror"], c: 0 },
+        { q: "Jalaliddin Manguberdi qaysi yili Chingizxonga qarshi mardona jang qilgan?", a: ["1221", "1231", "1210", "1240"], c: 0 }
+        // ... bu yerga yana 85 ta savolni xuddi shu formatda qo'shing
+    ];
+
+    let testQuestions = [];
+    let current = 0;
+    let score = 0;
+    let canAnswer = true;
+
+    // Savollarni aralashtirish va 10 tasini tanlab olish
+    function setupQuiz() {
+        const shuffled = questionBank.sort(() => 0.5 - Math.random());
+        testQuestions = shuffled.slice(0, 10); // Har safar 10 ta savol chiqadi
+        render();
+    }
+
+    function render() {
+        canAnswer = true;
+        const q = testQuestions[current];
+        document.getElementById('p-bar').style.width = `${(current / testQuestions.length) * 100}%`;
+        document.getElementById('q-count').innerText = `Savol: ${current + 1}/${testQuestions.length}`;
+        document.getElementById('q-text').innerText = q.q;
+        
+        const list = document.getElementById('opt-list');
+        list.innerHTML = '';
+        
+        q.a.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option-item animate__animated animate__fadeInUp';
+            div.style.animationDelay = `${idx * 0.1}s`;
+            div.innerHTML = `<span>${opt}</span>`;
+            div.onclick = () => select(idx, div);
+            list.appendChild(div);
+        });
+    }
+
+    function select(idx, el) {
+        if(!canAnswer) return;
+        canAnswer = false;
+        const correct = testQuestions[current].c;
+        
+        if(idx === correct) {
+            el.classList.add('selected-correct');
+            score++;
+            document.getElementById('score-count').innerText = `Ball: ${score}`;
+        } else {
+            el.classList.add('selected-wrong');
+            document.querySelectorAll('.option-item')[correct].classList.add('selected-correct');
+        }
+
+        setTimeout(() => {
+            current++;
+            if(current < testQuestions.length) {
+                render();
+            } else {
+                finish();
+            }
+        }, 1200);
+    }
+
+    function finish() {
+        document.getElementById('quiz-content').style.display = 'none';
+        document.getElementById('p-bar').style.width = '100%';
+        document.getElementById('result-box').style.display = 'block';
+        document.getElementById('final-score').innerText = score;
+        
+        let msg = score >= 9 ? "Daho! Tarixni mukammal bilasiz!" : score >= 7 ? "Yaxshi! Bilimlaringiz mustahkam." : "Tarixni yana bir bor o'qib chiqishingizni maslahat beramiz.";
+        document.getElementById('feedback-msg').innerText = msg;
+    }
+
+    setupQuiz();
+</script>
+
+</body>
+</html>
